@@ -164,13 +164,31 @@
 <section class="quick" id="quick-add">
   <div class="quick-copy">
     <h2>Add without opening the app</h2>
-    <p>Pouch has an “Add expense” shortcut. Trigger it and iOS asks for the amount, what it was for and the category. The expense is in your list the next time you open Pouch.</p>
+    <p>Pouch has an “Add expense” shortcut. Trigger it and iOS asks for the amount, what it was for, the category and a tag if you want one. The expense is in your list the next time you open Pouch.</p>
+    <dl class="ways">
+      <div><dt>Action Button</dt><dd>Press and hold the side button on iPhone 15 Pro or later.</dd></div>
+      <div><dt>Back Tap</dt><dd>Double or triple tap the back of your iPhone.</dd></div>
+      <div><dt>Siri</dt><dd>Say “Add expense in Pouch”.</dd></div>
+    </dl>
   </div>
-  <dl class="ways">
-    <div><dt>Action Button</dt><dd>Press and hold the side button on iPhone 15 Pro or later.</dd></div>
-    <div><dt>Back Tap</dt><dd>Double or triple tap the back of your iPhone.</dd></div>
-    <div><dt>Siri</dt><dd>Say “Add expense in Pouch”.</dd></div>
-  </dl>
+  <div class="quick-demo">
+    <div class="phone">
+      <img class="shot on-light qa-shot is-on" data-qa="amount" loading="lazy" src="assets/shots/light/quick-amount.webp" width="598" height="1300" alt="The shortcut asking “How much?” with 240 typed in.">
+      <img class="shot on-dark qa-shot is-on" data-qa="amount" loading="lazy" src="assets/shots/dark/quick-amount.webp" width="598" height="1300" alt="" aria-hidden="true">
+      <img class="shot on-light qa-shot" data-qa="category" loading="lazy" src="assets/shots/light/quick-category.webp" width="598" height="1300" alt="The shortcut asking “Which category?” with Food, Transit, Shopping and more listed.">
+      <img class="shot on-dark qa-shot" data-qa="category" loading="lazy" src="assets/shots/dark/quick-category.webp" width="598" height="1300" alt="" aria-hidden="true">
+      <img class="shot on-light qa-shot" data-qa="tag" loading="lazy" src="assets/shots/light/quick-tag.webp" width="598" height="1300" alt="The shortcut asking “Add a tag?” with No tag, Coffee and Groceries listed.">
+      <img class="shot on-dark qa-shot" data-qa="tag" loading="lazy" src="assets/shots/dark/quick-tag.webp" width="598" height="1300" alt="" aria-hidden="true">
+      <img class="shot on-light qa-shot" data-qa="added" loading="lazy" src="assets/shots/light/quick-added.webp" width="598" height="1300" alt="A confirmation card: Added to Pouch, ₹240.00 for Coffee with Maya, category Food, tag Coffee.">
+      <img class="shot on-dark qa-shot" data-qa="added" loading="lazy" src="assets/shots/dark/quick-added.webp" width="598" height="1300" alt="" aria-hidden="true">
+    </div>
+    <div class="qa-tabs" role="group" aria-label="Steps of the Add expense shortcut">
+      <button class="qa-tab is-on" type="button" data-qa="amount" aria-pressed="true">Amount</button>
+      <button class="qa-tab" type="button" data-qa="category" aria-pressed="false">Category</button>
+      <button class="qa-tab" type="button" data-qa="tag" aria-pressed="false">Tag</button>
+      <button class="qa-tab" type="button" data-qa="added" aria-pressed="false">Added</button>
+    </div>
+  </div>
 </section>
 
 <section class="private" id="privacy">

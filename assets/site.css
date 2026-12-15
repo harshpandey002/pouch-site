@@ -159,13 +159,13 @@ h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; fon
 .money.is-swapping { animation: swap 0.45s var(--ease); }
 @keyframes swap { 0% { opacity: 0; transform: translateY(10px); filter: blur(4px); } 100% { opacity: 1; transform: none; filter: none; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.chip {
+.chip, .qa-tab {
   font: inherit; font-size: 14px; cursor: pointer; padding: 8px 15px; border-radius: 999px;
   border: 1px solid var(--hair); background: var(--surface); color: var(--ink2);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s;
 }
-.chip:hover { border-color: var(--faint); }
-.chip.is-on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.chip:hover, .qa-tab:hover { border-color: var(--faint); }
+.chip.is-on, .qa-tab.is-on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
 .swatch {
   font: inherit; font-size: 14px; cursor: pointer; text-align: left; height: 132px; padding: 14px 16px;
@@ -178,8 +178,13 @@ h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; fon
 :root[data-theme='light'] .swatch-light, :root[data-theme='dark'] .swatch-dark { border-color: var(--clay); }
 
 /* ── Quick add ───────────────────────────────────────── */
-.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; max-width: var(--wrap); margin: 0 auto; padding: 130px 24px 0; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: var(--wrap); margin: 0 auto; padding: 130px 24px 0; }
 .quick-copy p { margin-top: 18px; font-size: 19px; line-height: 1.55; }
+.ways { margin-top: 36px; }
+.quick-demo { display: flex; flex-direction: column; align-items: center; }
+.quick-demo .phone { width: auto; height: min(74vh, 600px); }
+:root[data-theme] .shot.qa-shot:not(.is-on) { opacity: 0; }
+.qa-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 30px; }
 .ways > div { padding: 20px 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; }
 .ways > div:last-child { border-bottom: 1px solid var(--hair); }
 .ways dt { font-weight: 500; }

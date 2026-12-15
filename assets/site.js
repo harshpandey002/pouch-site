@@ -71,3 +71,15 @@
     });
   });
 })();
+
+// Quick add: the buttons under the phone pick which step of the shortcut it shows.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.qa-tab'));
+  var shots = [].slice.call(document.querySelectorAll('.qa-shot'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.toggle('is-on', t === tab); t.setAttribute('aria-pressed', String(t === tab)); });
+      shots.forEach(function (s) { s.classList.toggle('is-on', s.dataset.qa === tab.dataset.qa); });
+    });
+  });
+})();
