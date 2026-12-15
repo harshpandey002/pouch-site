@@ -3,32 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pouch — minimalist expense tracker</title>
-<style>
-  :root { --bg:#FAFAF7; --ink:#1A1A17; --mute:#6B6B64; --hair:#E4E4DC; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#181818; --ink:#F2F2EE; --mute:#9A9A92; --hair:#2E2E2B; }
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--ink); font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         min-height:100svh; display:grid; place-items:center; }
-  main { max-width:560px; padding:48px 24px; text-align:center; }
-  h1 { font-size:40px; letter-spacing:-0.03em; margin-bottom:10px; }
-  .sub { color:var(--mute); margin-bottom:34px; }
-  .links a { color:var(--ink); margin:0 12px; }
-  .fine { color:var(--mute); font-size:13px; margin-top:44px; }
-</style>
+<title>Pouch: a quieter way to track spending</title>
+<meta name="description" content="Pouch is a free expense tracker for iPhone. Log an expense in seconds, see where the month is going, and keep every entry on your own phone.">
+<meta property="og:title" content="Pouch: a quieter way to track spending">
+<meta property="og:description" content="A free expense tracker for iPhone. No account, no ads, and your expenses stay on your phone.">
+<meta property="og:image" content="assets/og.png">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/Geist-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  // Set the theme before first paint so the page never flashes the wrong one.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('pouch-theme'); } catch (e) {}
+    var asked = /[?&]theme=(dark|light)/.exec(location.search);
+    var dark = asked ? asked[1] === 'dark' : saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
-  <h1>Pouch</h1>
-  <p class="sub">A minimalist expense tracker. Free, private, and fully offline —
-  your money data never leaves your phone.</p>
-  <p class="links">
-    <a href="privacy.html">Privacy</a> ·
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Pouch, back to top">
+    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M564 178 597 179 631 191 681 191 706 205 708 217 700 239 653 327 621 339 544 347 554 356 540 348 535 349 545 357 532 348 524 348 533 352 535 358 523 348 515 348 527 355 525 358 514 348 508 348 518 355 517 359 500 348 512 360 504 357 504 361 497 358 496 362 413 358 426 368 450 372 561 375 644 360 658 364 661 357 689 382 719 420 754 479 791 575 806 659 805 706 792 757 773 790 748 815 707 837 659 850 585 858 474 859 384 851 330 838 285 815 257 788 237 752 224 697 225 644 238 580 262 510 294 443 330 390 367 353 391 361 409 359 415 364 409 356 405 358 399 353 400 358 393 349 392 355 388 347 386 353 377 343 374 347 373 343 358 339 363 326 381 330 335 243 328 212 339 200 358 193 402 192 434 181 461 180 517 191 Z M385 333 390 339 404 340 Z M449 345 460 355 457 347 468 356 466 348 477 357 474 349 487 357 481 348 500 354 493 347 Z"/><path class="spark" d="M794 120 806 124 808 135 776 194 769 197 767 189 783 135 787 124 Z"/><path class="spark" d="M849 176 860 182 858 196 802 222 789 224 789 218 Z"/></svg>
+    <span>Pouch</span>
+  </a>
+  <nav class="top-nav" aria-label="Site">
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
     <a href="support.html">Support</a>
-  </p>
-  <p class="fine">© 2026 Harsh Pandey</p>
+  </nav>
+  <div class="top-actions">
+    <button class="theme" type="button" id="theme" aria-pressed="false">
+      <span class="theme-knob" aria-hidden="true"></span>
+      <span class="theme-label">Dark</span>
+    </button>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6779575380">Get the app</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <svg class="pace" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <path class="pace-prev" d="M0 400 C120 392 170 340 260 330 S420 300 520 286 S700 250 800 214 S1010 150 1200 96"/>
+    <path class="pace-cur" pathLength="1" d="M0 400 C90 396 130 330 210 318 S330 250 420 240 S560 214 640 150 S700 132 742 124"/>
+    <circle class="pace-pulse" cx="742" cy="124" r="6"/>
+    <circle class="pace-dot" cx="742" cy="124" r="5"/>
+  </svg>
+
+  <div class="hero-copy">
+    <h1>A quieter way to <em>track spending.</em></h1>
+    <p class="lede">Pouch is an expense tracker for iPhone. Log what you spend in a few seconds, and see where the month is actually going.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
+      <a class="quiet" href="#features">See what it does</a>
+    </div>
+    <ul class="facts">
+      <li>Free</li>
+      <li>No account or sign-up</li>
+      <li>Your expenses stay on your phone</li>
+    </ul>
+  </div>
+
+  <div class="hero-phone">
+    <div class="phone">
+      <img class="shot on-light" src="assets/shots/light/home.webp" width="598" height="1300" alt="Pouch home screen: this month's total, a graph of the month against last month, and today's expenses.">
+      <img class="shot on-dark" src="assets/shots/dark/home.webp" width="598" height="1300" alt="" aria-hidden="true">
+    </div>
+    <p class="phone-note">The line is this month so far. The dashes are last month.</p>
+  </div>
+</section>
+
+<section class="tour" id="features">
+  <div class="tour-phone" aria-hidden="true">
+    <div class="phone">
+      <img class="shot on-light step-shot is-on" data-step="0" src="assets/shots/light/add.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot is-on" data-step="0" src="assets/shots/dark/add.webp" width="598" height="1300" alt="">
+      <img class="shot on-light step-shot" data-step="1" loading="lazy" src="assets/shots/light/calendar.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot" data-step="1" loading="lazy" src="assets/shots/dark/calendar.webp" width="598" height="1300" alt="">
+      <img class="shot on-light step-shot" data-step="2" loading="lazy" src="assets/shots/light/group.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot" data-step="2" loading="lazy" src="assets/shots/dark/group.webp" width="598" height="1300" alt="">
+      <img class="shot on-light step-shot" data-step="3" loading="lazy" src="assets/shots/light/insights.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot" data-step="3" loading="lazy" src="assets/shots/dark/insights.webp" width="598" height="1300" alt="">
+      <img class="shot on-light step-shot" data-step="4" loading="lazy" src="assets/shots/light/search.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot" data-step="4" loading="lazy" src="assets/shots/dark/search.webp" width="598" height="1300" alt="">
+      <img class="shot on-light step-shot" data-step="5" loading="lazy" src="assets/shots/light/income.webp" width="598" height="1300" alt="">
+      <img class="shot on-dark step-shot" data-step="5" loading="lazy" src="assets/shots/dark/income.webp" width="598" height="1300" alt="">
+    </div>
+  </div>
+
+  <div class="tour-steps">
+    <article class="step" id="step-0" data-step="0">
+      <h2>Add an expense in a few seconds</h2>
+      <p>Type the amount, pick a category, save. The date is today unless you say otherwise, and tags and repeat are there when you want them.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/add.webp" width="598" height="1300" alt="The add expense sheet with an amount typed and Food selected."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/add.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+    <article class="step" id="step-1" data-step="1">
+      <h2>Look back at any day</h2>
+      <p>The calendar shades the days you spent on. Tap one to see exactly what went out, down to the scooter rental.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/calendar.webp" width="598" height="1300" alt="A month calendar with spending days shaded and one day's expenses listed below."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/calendar.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+    <article class="step" id="step-2" data-step="2">
+      <h2>Keep a trip or a project together</h2>
+      <p>Put expenses in a group, give it a budget if you like, and watch what is left. They still count in your normal month.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/group.webp" width="598" height="1300" alt="A Goa Trip group showing spend against budget and a breakdown by category."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/group.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+    <article class="step" id="step-3" data-step="3">
+      <h2>See where the month is heading</h2>
+      <p>Insights compares this month with the same point last month, estimates where you will end up, and points out the small things that add up.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/insights.webp" width="598" height="1300" alt="The Insights screen showing spending so far and a projected month total."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/insights.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+    <article class="step" id="step-4" data-step="4">
+      <h2>Find any expense</h2>
+      <p>Search by name, amount, category, tag or date. Tap a filter and the list narrows as you go.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/search.webp" width="598" height="1300" alt="Search results filtered to the Food category."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/search.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+    <article class="step" id="step-5" data-step="5">
+      <h2>Rent, salary and other regulars</h2>
+      <p>Set up anything that repeats once and Pouch adds it when it is due. Track income alongside to see what the month leaves you.</p>
+      <div class="phone step-phone"><img class="shot on-light" loading="lazy" src="assets/shots/light/income.webp" width="598" height="1300" alt="The income screen showing total income, expenses and what is left."><img class="shot on-dark" loading="lazy" src="assets/shots/dark/income.webp" width="598" height="1300" alt="" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <h2>Set it up your way</h2>
+  <div class="yours-grid">
+    <div class="panel">
+      <h3>Your currency</h3>
+      <p>Choose from 41 currencies. Pouch changes the symbol and how large numbers are grouped. It does not convert amounts.</p>
+      <div class="money" aria-live="polite"><span class="money-sym" id="sym">₹</span><span class="money-int" id="int">1,24,800</span><span class="money-frac" id="frac">.00</span></div>
+      <div class="chips" role="group" aria-label="Try a currency">
+        <button type="button" class="chip is-on" data-cur="INR">Rupee</button>
+        <button type="button" class="chip" data-cur="USD">Dollar</button>
+        <button type="button" class="chip" data-cur="EUR">Euro</button>
+        <button type="button" class="chip" data-cur="GBP">Pound</button>
+        <button type="button" class="chip" data-cur="JPY">Yen</button>
+        <button type="button" class="chip" data-cur="NGN">Naira</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Light or dark</h3>
+      <p>Pouch follows your phone, or you can pick one and keep it. Try it on this page.</p>
+      <div class="pair">
+        <button type="button" class="swatch swatch-light" data-set-theme="light"><span>Light</span></button>
+        <button type="button" class="swatch swatch-dark" data-set-theme="dark"><span>Dark</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quick" id="quick-add">
+  <div class="quick-copy">
+    <h2>Add without opening the app</h2>
+    <p>Pouch has an “Add expense” shortcut. Trigger it and iOS asks for the amount, what it was for and the category. The expense is in your list the next time you open Pouch.</p>
+  </div>
+  <dl class="ways">
+    <div><dt>Action Button</dt><dd>Press and hold the side button on iPhone 15 Pro or later.</dd></div>
+    <div><dt>Back Tap</dt><dd>Double or triple tap the back of your iPhone.</dd></div>
+    <div><dt>Siri</dt><dd>Say “Add expense in Pouch”.</dd></div>
+  </dl>
+</section>
+
+<section class="private" id="privacy">
+  <h2>What stays on your phone, and what does not</h2>
+  <div class="private-grid">
+    <div>
+      <h3>Stays on your phone</h3>
+      <p>Every expense, amount, description, category, tag and group. They are stored in a database inside the app and are never uploaded. There is no account and no cloud.</p>
+    </div>
+    <div>
+      <h3>Sent, unless you switch it off</h3>
+      <p>Anonymous usage stats: which screens and features get used, so it is clear what to improve. No amounts and no names. Switch it off any time in Profile.</p>
+    </div>
+    <div>
+      <h3>Yours to take away</h3>
+      <p>Export everything as a spreadsheet or a full backup whenever you want. Deleting the app deletes your data, so export first.</p>
+    </div>
+  </div>
+  <p class="more"><a href="privacy.html">Read the full privacy policy</a></p>
+</section>
+
+<section class="end" id="get">
+  <h2>Start with today's coffee.</h2>
+  <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
+  <p class="end-note">Free. For iPhone, iOS 16.4 or later.</p>
+</section>
+
 </main>
+
+<footer class="foot">
+  <span>© 2026 Harsh Pandey</span>
+  <nav aria-label="Footer">
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Support</a>
+    <a href="https://harshpandey.com">harshpandey.com</a>
+  </nav>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
