@@ -48,7 +48,6 @@
     INR: { sym: '₹', indian: true, dec: 2 }, USD: { sym: '$', dec: 2 }, EUR: { sym: '€', dec: 2 },
     GBP: { sym: '£', dec: 2 }, JPY: { sym: '¥', dec: 0 }, NGN: { sym: '₦', dec: 2 },
   };
-  var AMOUNT = 124800;
   function group(n, indian) {
     var s = String(n);
     if (!indian) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -56,6 +55,9 @@
     return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3);
   }
   var box = document.querySelector('.money');
+  // The pricing page reuses this with its own amount (zero).
+  var AMOUNT = box && box.dataset.amount != null ? Number(box.dataset.amount) : 124800;
+  var zeros = [].slice.call(document.querySelectorAll('[data-zero]'));
   var sym = document.getElementById('sym'), int = document.getElementById('int'), frac = document.getElementById('frac');
   var chips = [].slice.call(document.querySelectorAll('.chip'));
   chips.forEach(function (chip) {
@@ -65,6 +67,7 @@
       sym.textContent = c.sym;
       int.textContent = group(AMOUNT, c.indian);
       frac.textContent = c.dec ? '.00' : '';
+      zeros.forEach(function (z) { z.textContent = c.sym + (c.dec ? '0.00' : '0'); });
       box.classList.remove('is-swapping');
       void box.offsetWidth;
       box.classList.add('is-swapping');
@@ -80,6 +83,29 @@
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) { t.classList.toggle('is-on', t === tab); t.setAttribute('aria-pressed', String(t === tab)); });
       shots.forEach(function (s) { s.classList.toggle('is-on', s.dataset.qa === tab.dataset.qa); });
+    });
+  });
+})();
+
+// Pricing: three billing periods, one price.
+(function () {
+  var TERMS = {
+    month: { per: 'a month', note: 'Billed never.' },
+    year: { per: 'a year', note: 'Pay yearly and save 0%. There was nothing to take off.' },
+    ever: { per: 'forever', note: 'One payment of nothing, with no renewal.' },
+  };
+  var terms = [].slice.call(document.querySelectorAll('.term'));
+  var per = document.getElementById('per'), note = document.getElementById('price-note');
+  var box = document.querySelector('.money');
+  terms.forEach(function (term) {
+    term.addEventListener('click', function () {
+      var t = TERMS[term.dataset.term];
+      terms.forEach(function (x) { x.classList.toggle('is-on', x === term); x.setAttribute('aria-pressed', String(x === term)); });
+      per.textContent = t.per;
+      note.textContent = t.note;
+      box.classList.remove('is-swapping');
+      void box.offsetWidth;
+      box.classList.add('is-swapping');
     });
   });
 })();

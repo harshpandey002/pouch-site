@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pouch pricing: free, forever</title>
+<meta name="description" content="Pouch costs nothing. Every feature is included, with no trial, no premium tier and no ads.">
+<meta property="og:title" content="Pouch pricing: free, forever">
+<meta property="og:description" content="Pouch costs nothing. Every feature is included, with no trial, no premium tier and no ads.">
+<meta property="og:image" content="https://pouch.harshpandey.com/assets/og.png">
+<meta property="og:url" content="https://pouch.harshpandey.com/pricing.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pouch.harshpandey.com/pricing.html">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/Geist-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  // Set the theme before first paint so the page never flashes the wrong one.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('pouch-theme'); } catch (e) {}
+    var asked = /[?&]theme=(dark|light)/.exec(location.search);
+    var dark = asked ? asked[1] === 'dark' : saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Pouch, home">
+    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M564 178 597 179 631 191 681 191 706 205 708 217 700 239 653 327 621 339 544 347 554 356 540 348 535 349 545 357 532 348 524 348 533 352 535 358 523 348 515 348 527 355 525 358 514 348 508 348 518 355 517 359 500 348 512 360 504 357 504 361 497 358 496 362 413 358 426 368 450 372 561 375 644 360 658 364 661 357 689 382 719 420 754 479 791 575 806 659 805 706 792 757 773 790 748 815 707 837 659 850 585 858 474 859 384 851 330 838 285 815 257 788 237 752 224 697 225 644 238 580 262 510 294 443 330 390 367 353 391 361 409 359 415 364 409 356 405 358 399 353 400 358 393 349 392 355 388 347 386 353 377 343 374 347 373 343 358 339 363 326 381 330 335 243 328 212 339 200 358 193 402 192 434 181 461 180 517 191 Z M385 333 390 339 404 340 Z M449 345 460 355 457 347 468 356 466 348 477 357 474 349 487 357 481 348 500 354 493 347 Z"/><path class="spark" d="M794 120 806 124 808 135 776 194 769 197 767 189 783 135 787 124 Z"/><path class="spark" d="M849 176 860 182 858 196 802 222 789 224 789 218 Z"/></svg>
+    <span>Pouch</span>
+  </a>
+  <nav class="top-nav" aria-label="Site">
+    <a href="./#features">Features</a>
+    <a href="./#privacy">Privacy</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="support.html">Support</a>
+  </nav>
+  <div class="top-actions">
+    <button class="theme" type="button" id="theme" aria-pressed="false">
+      <span class="theme-knob" aria-hidden="true"></span>
+      <span class="theme-label">Dark</span>
+    </button>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6779575380">Get the app</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero price-hero">
+  <div class="hero-copy">
+    <h1>The price is zero. <em>It stays zero.</em></h1>
+    <p class="lede">Pouch is free, with every feature included. There is no trial, no premium tier and no ads. Try the switches if you would like to check.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
+      <a class="quiet" href="#included">See what is included</a>
+    </div>
+  </div>
+
+  <div class="panel price-panel">
+    <div class="terms" role="group" aria-label="Billing period">
+      <button type="button" class="term is-on" data-term="month" aria-pressed="true">Monthly</button>
+      <button type="button" class="term" data-term="year" aria-pressed="false">Yearly</button>
+      <button type="button" class="term" data-term="ever" aria-pressed="false">Forever</button>
+    </div>
+    <div class="money" data-amount="0" aria-live="polite"><span class="money-sym" id="sym">₹</span><span class="money-int" id="int">0</span><span class="money-frac" id="frac">.00</span><span class="money-per" id="per">a month</span></div>
+    <p class="price-note" id="price-note" aria-live="polite">Billed never.</p>
+    <div class="chips" role="group" aria-label="Try a currency">
+      <button type="button" class="chip is-on" data-cur="INR" aria-pressed="true">Rupee</button>
+      <button type="button" class="chip" data-cur="USD" aria-pressed="false">Dollar</button>
+      <button type="button" class="chip" data-cur="EUR" aria-pressed="false">Euro</button>
+      <button type="button" class="chip" data-cur="GBP" aria-pressed="false">Pound</button>
+      <button type="button" class="chip" data-cur="JPY" aria-pressed="false">Yen</button>
+      <button type="button" class="chip" data-cur="NGN" aria-pressed="false">Naira</button>
+    </div>
+    <p class="price-rate">Same price in every currency. No conversion needed.</p>
+  </div>
+</section>
+
+<section class="included" id="included">
+  <div class="included-copy">
+    <h2>Here is your receipt</h2>
+    <p>Everything in Pouch, itemised. Nothing is held back for a paid plan, because there is no paid plan.</p>
+    <p>Change the currency above and the receipt follows. The total does not.</p>
+  </div>
+
+  <div class="bill">
+    <div class="bill-head">
+      <span>Pouch</span>
+      <span>1 × iPhone app</span>
+    </div>
+    <ul class="bill-rows">
+      <li><span>Unlimited expenses</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Categories, tags and groups</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Insights on your spending</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Calendar and search</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Recurring expenses and income</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Quick add from Shortcuts</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Dark mode and your currency</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Export to CSV or JSON</span><i></i><b data-zero>₹0.00</b></li>
+      <li><span>Ads</span><i></i><b>none</b></li>
+      <li><span>Account</span><i></i><b>not needed</b></li>
+    </ul>
+    <div class="bill-total">
+      <span>Total</span>
+      <b data-zero>₹0.00</b>
+    </div>
+    <p class="bill-foot">Paid in full. Thank you for stopping by.</p>
+  </div>
+</section>
+
+<section class="private asks">
+  <h2>Fair questions</h2>
+  <div class="asks-grid">
+    <div>
+      <h3>What is the catch?</h3>
+      <p>There is none. No ads, no premium tier, and nothing to sell. Your expenses stay on your phone, so Pouch never sees them.</p>
+    </div>
+    <div>
+      <h3>How can it be free?</h3>
+      <p>Pouch is made by one person, and your data lives on your phone. There are no servers to pay for, so it costs very little to keep going.</p>
+    </div>
+    <div>
+      <h3>Will it start charging later?</h3>
+      <p>No. Pouch is free forever, and that covers everything in it today.</p>
+    </div>
+    <div>
+      <h3>Can I pay anyway?</h3>
+      <p>No. If you want to help, tell a friend about Pouch or leave a rating on the App Store.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="get">
+  <h2>The one expense you will never log.</h2>
+  <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
+  <p class="end-note">Free. For iPhone, iOS 16.4 or later.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Harsh Pandey</span>
+  <nav aria-label="Footer">
+    <a href="pricing.html">Pricing</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Support</a>
+    <a href="https://harshpandey.com">harshpandey.com</a>
+  </nav>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

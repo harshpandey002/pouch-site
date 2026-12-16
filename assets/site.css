@@ -56,7 +56,7 @@ p { color: var(--ink2); max-width: 34em; text-wrap: pretty; }
 .mark .spark { fill: var(--clay); }
 .top-nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
 .top-nav a { text-decoration: none; color: var(--mute); transition: color 0.2s; }
-.top-nav a:hover { color: var(--ink); }
+.top-nav a:hover, .top-nav a[aria-current] { color: var(--ink); }
 .top-actions { display: flex; align-items: center; gap: 12px; }
 
 .btn {
@@ -159,13 +159,13 @@ h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; fon
 .money.is-swapping { animation: swap 0.45s var(--ease); }
 @keyframes swap { 0% { opacity: 0; transform: translateY(10px); filter: blur(4px); } 100% { opacity: 1; transform: none; filter: none; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.chip, .qa-tab {
+.chip, .qa-tab, .term {
   font: inherit; font-size: 14px; cursor: pointer; padding: 8px 15px; border-radius: 999px;
   border: 1px solid var(--hair); background: var(--surface); color: var(--ink2);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s;
 }
-.chip:hover, .qa-tab:hover { border-color: var(--faint); }
-.chip.is-on, .qa-tab.is-on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.chip:hover, .qa-tab:hover, .term:hover { border-color: var(--faint); }
+.chip.is-on, .qa-tab.is-on, .term.is-on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
 .swatch {
   font: inherit; font-size: 14px; cursor: pointer; text-align: left; height: 132px; padding: 14px 16px;
@@ -211,8 +211,44 @@ h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; fon
 .foot a { text-decoration: none; transition: color 0.2s; }
 .foot a:hover { color: var(--ink); }
 
+/* ── Pricing page ────────────────────────────────────── */
+.price-hero { align-items: center; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; }
+.price-panel { position: relative; z-index: 2; opacity: 0; transform: translateY(14px); animation: rise 1.2s 0.3s var(--ease) forwards; }
+.terms { display: flex; flex-wrap: wrap; gap: 8px; }
+.price-panel .money { margin-top: 40px; font-size: clamp(64px, 8.4vw, 112px); }
+.money-per { font-size: 16px; color: var(--mute); font-weight: 400; letter-spacing: 0; margin-left: 12px; }
+.panel .price-note { margin-top: 16px; min-height: 3.2em; }
+.panel .price-rate { margin-top: 16px; font-size: 14px; color: var(--mute); }
+
+.included { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: var(--wrap); margin: 0 auto; padding: 60px 24px 0; scroll-margin-top: 60px; }
+.included-copy p { margin-top: 18px; font-size: 19px; line-height: 1.55; }
+.bill {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 6px;
+  padding: 30px 30px 26px; font-size: 15px; transform: rotate(-1.2deg);
+  box-shadow: 0 30px 60px -34px rgba(14, 14, 12, 0.4);
+  transition: background-color 0.5s var(--ease);
+}
+.bill-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--faint); font-weight: 500; }
+.bill-head span:last-child { color: var(--mute); font-weight: 400; }
+.bill-rows { list-style: none; padding: 12px 0; }
+.bill-rows li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; color: var(--ink2); }
+.bill-rows i { flex: 1; min-width: 16px; border-bottom: 1px dotted var(--faint); transform: translateY(-4px); }
+.bill b { font: 400 14px/1.4 'Geist Mono', ui-monospace, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+.bill-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; border-top: 1px dashed var(--faint); font-weight: 500; font-size: 17px; }
+.bill-total b { font-size: 17px; }
+.bill-foot { margin-top: 22px; font-size: 13px; color: var(--mute); text-align: center; max-width: none; }
+
+.asks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 44px; }
+.asks-grid h3 { padding-top: 18px; border-top: 1px solid var(--hair); }
+.asks-grid p { margin-top: 12px; font-size: 16px; }
+
 /* ── Small screens ───────────────────────────────────── */
 @media (max-width: 860px) {
+  .price-hero { grid-template-columns: 1fr; }
+  .included { grid-template-columns: 1fr; gap: 40px; padding-top: 16px; }
+  .asks-grid { grid-template-columns: 1fr; gap: 28px; }
+  .asks { padding-top: 88px; }
+  .bill { padding: 24px 20px 22px; }
   .top-nav { display: none; }
   .top-actions { margin-left: auto; }
   .hero { grid-template-columns: 1fr; padding: 28px 24px 72px; gap: 56px; }
