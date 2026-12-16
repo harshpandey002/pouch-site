@@ -67,6 +67,11 @@ p { color: var(--ink2); max-width: 34em; text-wrap: pretty; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(0.98); }
+.badge { display: inline-block; border-radius: 10px; transition: transform 0.3s var(--ease); }
+.badge:hover { transform: translateY(-2px); }
+.badge:active { transform: translateY(0) scale(0.98); }
+.badge img { display: block; height: 54px; width: auto; }
+:root[data-theme='light'] .badge-dark, :root[data-theme='dark'] .badge-light { display: none; }
 .btn-small { font-size: 14px; padding: 9px 14px; border-radius: 11px; }
 
 .theme {
