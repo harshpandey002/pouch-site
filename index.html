@@ -26,7 +26,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   })();
 </script>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
   <nav class="top-nav" aria-label="Site">
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
-    <a href="pricing.html">Pricing</a>
+    <a href="#pricing">Pricing</a>
     <a href="support.html">Support</a>
   </nav>
   <div class="top-actions">
@@ -212,10 +212,32 @@
   <p class="more"><a href="privacy.html">Read the full privacy policy</a></p>
 </section>
 
-<section class="end" id="get">
-  <h2>Start with today's coffee.</h2>
-  <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
-  <p class="end-note">Free. For iPhone, iOS 16.4 or later.</p>
+<section class="pricing" id="pricing">
+  <div class="pricing-in">
+    <div class="pricing-copy">
+      <h2>The one expense you will never log.</h2>
+      <p>Pouch is free, with every feature included. No subscription, no premium tier and no ads.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6779575380">Download on the App Store</a>
+      <p class="end-note">Free. For iPhone, iOS 16.4 or later.</p>
+    </div>
+    <div class="printer" id="printer">
+      <div class="slot" aria-hidden="true"></div>
+      <div class="feedout">
+        <div class="receipt">
+          <div class="shop"><img src="assets/icon.png" alt="" width="28" height="28">Pouch</div>
+          <dl>
+            <div><dt>Pouch for iPhone</dt><i></i><dd data-zero>₹0.00</dd></div>
+            <div><dt>Every feature</dt><i></i><dd data-zero>₹0.00</dd></div>
+            <div><dt>Monthly subscription</dt><i></i><dd data-zero>₹0.00</dd></div>
+            <div><dt>Ads</dt><i></i><dd>none</dd></div>
+            <div><dt>Account</dt><i></i><dd>not needed</dd></div>
+            <div class="total"><dt>Total, forever</dt><i></i><dd data-zero>₹0.00</dd></div>
+          </dl>
+          <p class="thanks">Paid in full. Thank you for stopping by.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -223,14 +245,14 @@
 <footer class="foot">
   <span>© 2026 Harsh Pandey</span>
   <nav aria-label="Footer">
-    <a href="pricing.html">Pricing</a>
+    <a href="#pricing">Pricing</a>
     <a href="privacy.html">Privacy</a>
     <a href="support.html">Support</a>
-    <a href="https://harshpandey.com/apps">More apps</a>
+    <a href="https://harshpandey.com/apps" target="_blank" rel="noopener">More apps</a>
     <a href="https://harshpandey.com">harshpandey.com</a>
   </nav>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </body>
 </html>

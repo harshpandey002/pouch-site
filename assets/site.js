@@ -55,8 +55,8 @@
     return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3);
   }
   var box = document.querySelector('.money');
-  // The pricing page reuses this with its own amount (zero).
-  var AMOUNT = box && box.dataset.amount != null ? Number(box.dataset.amount) : 124800;
+  var AMOUNT = 124800;
+  // Zero amounts on the receipt follow the chosen currency.
   var zeros = [].slice.call(document.querySelectorAll('[data-zero]'));
   var sym = document.getElementById('sym'), int = document.getElementById('int'), frac = document.getElementById('frac');
   var chips = [].slice.call(document.querySelectorAll('.chip'));
@@ -87,25 +87,12 @@
   });
 })();
 
-// Pricing: three billing periods, one price.
+// Pricing: the receipt prints once, when it scrolls into view.
 (function () {
-  var TERMS = {
-    month: { per: 'a month', note: 'Billed never.' },
-    year: { per: 'a year', note: 'Pay yearly and save 0%. There was nothing to take off.' },
-    ever: { per: 'forever', note: 'One payment of nothing, with no renewal.' },
-  };
-  var terms = [].slice.call(document.querySelectorAll('.term'));
-  var per = document.getElementById('per'), note = document.getElementById('price-note');
-  var box = document.querySelector('.money');
-  terms.forEach(function (term) {
-    term.addEventListener('click', function () {
-      var t = TERMS[term.dataset.term];
-      terms.forEach(function (x) { x.classList.toggle('is-on', x === term); x.setAttribute('aria-pressed', String(x === term)); });
-      per.textContent = t.per;
-      note.textContent = t.note;
-      box.classList.remove('is-swapping');
-      void box.offsetWidth;
-      box.classList.add('is-swapping');
-    });
-  });
+  var printer = document.getElementById('printer');
+  if (!printer || !('IntersectionObserver' in window)) return;
+  printer.classList.add('will-print');
+  new IntersectionObserver(function (seen, io) {
+    if (seen[0].isIntersecting) { printer.classList.add('printed'); io.disconnect(); }
+  }, { threshold: 0.5 }).observe(printer);
 })();
