@@ -22,7 +22,7 @@
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="apps.apple.com"]') : null;
     if (!a) return;
-    var where = a.closest('header') ? 'header' : a.closest('.hero') ? 'hero' : a.closest('.end') ? 'end' : 'other';
+    var where = a.closest('header') ? 'header' : a.closest('.hero') ? 'hero' : a.closest('.pricing') ? 'pricing' : 'other';
     posthog.capture('download_clicked', { placement: where });
   });
 })();
